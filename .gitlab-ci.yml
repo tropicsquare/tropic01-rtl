@@ -1,0 +1,31 @@
+variables:
+    GIT_SUBMODULE_STRATEGY: recursive
+    GIT_STRATEGY: clone
+
+stages:
+    - publish
+
+github_mirror:
+    tags:
+        - shell
+    stage: publish
+    when: always
+    only:
+      - public
+    script:
+      - source ./setup_env
+
+      # Ensure we are on branch, not detached head
+      - git checkout public
+
+      # Use Proxy Github account "tropic-gitlab" to push to the github
+      - git config --global user.email "tropic-gitlab@tropicsquare.com"
+      - git config --global user.name "tropic-gitlab"
+
+      # Add remote origin
+      - git remote remove github || true
+      - git remote add github git@github.com:tropicsquare/tropic01-rtl.git
+
+      # Push - Use SSH key created for this purpose
+      - GIT_SSH_COMMAND="ssh -i ~/.ssh/gitlab_mirror.id_rsa" git push github
+      - GIT_SSH_COMMAND="ssh -i ~/.ssh/gitlab_mirror.id_rsa" git push github --follow-tags

@@ -1,0 +1,30 @@
+/**************************************************************************************************
+** XOR gate vector - 2 inputs
+**
+** For the license see LICENSE.md file in the root directory of source tree.
+**
+** Copyright (c) 2020-2025 Tropic Square s.r.o.
+**************************************************************************************************/
+
+module gate_xor_2_vect #(
+      parameter int G_WIDTH = 8
+  )(
+    input  logic [G_WIDTH-1:0] a,
+    input  logic [G_WIDTH-1:0] b,
+
+    output logic [G_WIDTH-1:0] y
+  );
+
+  genvar i;
+  generate
+      for (i=0; i<G_WIDTH; i++) begin : g_vect
+          gate_xor_2 gate_xor_2_inst (
+              .a    (a[i]),
+              .b    (b[i]),
+
+              .y    (y[i])
+          );
+      end
+  endgenerate;
+
+endmodule

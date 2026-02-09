@@ -1,0 +1,61 @@
+h1 {
+  text-align: center;
+}
+
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding: 5px;
+}
+
+tfoot {
+  font-weight: bold;
+}
+
+button {
+  font-family: inherit;
+}
+
+.bg_rate_0 { color: #FFFFFF; background-color: #FF0033; }
+.bg_rate_1 { color: #FFFFFF; background-color: #FF0033; }
+.bg_rate_2 { background-color: #FFB5A1; }
+.bg_rate_3 { background-color: #FFB5A1; }
+.bg_rate_4 { background-color: #FFE680; }
+.bg_rate_5 { background-color: #FFE680; }
+.bg_rate_6 { background-color: #FFFF52; }
+.bg_rate_7 { background-color: #FFFF52; }
+.bg_rate_8 { background-color: #B8FFB8; }
+.bg_rate_9 { background-color: #B8FFB8; }
+.bg_rate_10 { background-color: #52FF52; }
+
+.collapsible {
+  cursor: pointer;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.active, .collapsible:hover {
+  background-color: #555;
+}
+
+.collapsible:after {
+  content: '\002B';
+  font-weight: bold;
+  float: left;
+  margin-left: 5px;
+}
+
+.active:after {
+  content: "\2212";
+}
+
+.content {
+  padding: 5px 18px;
+  display: none;
+  overflow: hidden;
+}
